@@ -1,11 +1,44 @@
+:root {
+  --bg-white: #ffffff;
+  --bg-light-teal: #94d2bd;
+  --bg-dark-teal: #2a9d8f;
+  --text-color: #212529; /* Bootstrap default dark grey */
+  --text-white: #ffffff;
+  --card-bg: #ffffff;
+  --shadow: 0 .5rem 1rem rgba(0,0,0,.15);
+  --input-bg: #ffffff;
+  --input-text: #212529;
+  --input-border: #ced4da;
+}
+
+[data-theme="dark"] {
+  --bg-white: #121212;
+  --bg-light-teal: #1b4332; /* Dark Green/Teal */
+  --bg-dark-teal: #081c15;  /* Very Dark Green */
+  --text-color: #e0e0e0;
+  --text-white: #e0e0e0;
+  --card-bg: #1e1e1e;
+  --shadow: 0 .5rem 1rem rgba(255,255,255,.1);
+  --input-bg: #2b2b2b;
+  --input-text: #e0e0e0;
+  --input-border: #444;
+}
+
+body {
+  background-color: var(--bg-white);
+  color: var(--text-color);
+  transition: background-color 0.3s, color 0.3s;
+}
+
 .jumbotron {
   padding-top: 6rem;
-  background-color: #94d2bd;
+  background-color: var(--bg-light-teal);
 }
 
 #projects {
-  background-color: #94d2bd;
+  background-color: var(--bg-light-teal);
 }
+
 #cv {
   padding-top: 2rem;
 }
@@ -16,4 +49,173 @@
 
 section {
   padding-top: 5rem;
+}
+
+/* Custom classes for inline styles replacement */
+.bg-dark-teal {
+  background-color: var(--bg-dark-teal) !important;
+}
+
+.text-white-custom {
+  color: var(--text-white) !important;
+}
+
+/* SVG Fills */
+.fill-white {
+  fill: var(--bg-white);
+}
+
+.fill-light-teal {
+  fill: var(--bg-light-teal);
+}
+
+.fill-dark-teal {
+  fill: var(--bg-dark-teal);
+}
+
+/* Card Updates for Dark Mode & Hover Effects */
+.card {
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  border: none;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 1rem 3rem rgba(0,0,0,.175) !important;
+}
+
+/* Form Controls Dark Mode */
+.form-control {
+  background-color: var(--input-bg);
+  color: var(--input-text);
+  border-color: var(--input-border);
+}
+
+.form-control:focus {
+  background-color: var(--input-bg);
+  color: var(--input-text);
+  border-color: var(--bg-dark-teal); /* Highlight color */
+  box-shadow: 0 0 0 0.25rem rgba(42, 157, 143, 0.25);
+}
+
+/* Image Thumbnail Dark Mode */
+.img-thumbnail {
+  background-color: var(--bg-white);
+  border-color: var(--input-border);
+}
+
+/* Typing Animation */
+.typing-text {
+  display: inline-block;
+  overflow: hidden;
+  border-right: .15em solid var(--bg-dark-teal);
+  white-space: nowrap;
+  margin: 0 auto;
+  letter-spacing: .15em;
+  animation:
+    typing 3.5s steps(30, end),
+    blink-caret .75s step-end infinite;
+  max-width: 100%;
+}
+
+@keyframes typing {
+  from { width: 0 }
+  to { width: 29ch }
+}
+
+@keyframes blink-caret {
+  from, to { border-color: transparent }
+  50% { border-color: var(--bg-dark-teal); }
+}
+
+/* Toggle Switch */
+.theme-switch-wrapper {
+  display: flex;
+  align-items: center;
+}
+.theme-switch {
+  display: inline-block;
+  height: 34px;
+  position: relative;
+  width: 60px;
+}
+.theme-switch input {
+  display:none;
+}
+.slider {
+  background-color: #ccc;
+  bottom: 0;
+  cursor: pointer;
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+  transition: .4s;
+}
+.slider:before {
+  background-color: #fff;
+  bottom: 4px;
+  content: "";
+  height: 26px;
+  left: 4px;
+  position: absolute;
+  transition: .4s;
+  width: 26px;
+}
+input:checked + .slider {
+  background-color: var(--bg-dark-teal);
+}
+input:checked + .slider:before {
+  transform: translateX(26px);
+}
+.slider.round {
+  border-radius: 34px;
+}
+.slider.round:before {
+  border-radius: 50%;
+}
+
+/* Scroll Animations */
+.hidden {
+  opacity: 0;
+}
+
+.fade-in-up {
+  animation: fadeInUp 1s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Back to Top Button */
+#btn-back-to-top {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  display: none;
+  background-color: var(--bg-dark-teal);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  font-size: 24px;
+  z-index: 1000;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  transition: background-color 0.3s;
+}
+#btn-back-to-top:hover {
+  background-color: var(--bg-light-teal);
 }
